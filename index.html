@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ dati.titolo }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; }
+        #hero {
+            height: 450px;
+            background: center/cover no-repeat;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: background-image 1s ease-in-out;
+        }
+        .hero-content { text-align: center; background: rgba(0,0,0,0.5); padding: 20px; border-radius: 10px; }
+        .cta-btn { background: #ff5a5f; color: white; padding: 10px 20px; border-radius: 5px; text-decoration: none; font-weight: bold; }
+        .cta-btn:hover { background: #e14b4f; }
+        section { padding: 40px 20px; max-width: 1100px; margin: auto; }
+        h2 { margin-bottom: 20px; color: #333; }
+        .servizi { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; }
+        .servizio { background: #f7f7f7; padding: 15px; border-radius: 10px; text-align: center; font-size: 14px; }
+        .mappa iframe { width: 100%; height: 300px; border: none; border-radius: 10px; }
+        .galleria { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; }
+        .galleria img { width: 100%; height: 200px; object-fit: cover; border-radius: 10px; }
+        .recensioni { background: #fafafa; border-left: 4px solid #ff5a5f; padding: 15px; margin-bottom: 10px; border-radius: 5px; }
+
+        /* BOX PRENOTA */
+        #prenota-box {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            width: 260px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            padding: 15px;
+            font-family: Arial, sans-serif;
+            z-index: 999;
+        }
+        #prenota-box h3 { margin: 0; color: #333; }
+        #prenota-box h3 span { font-size: 14px; color: #777; }
+        #prenota-box p { margin: 5px 0 10px; font-size: 14px; color: #555; }
+        #prenota-box label { font-size: 13px; display: block; margin-top: 8px; }
+        #prenota-box input { width: 100%; padding: 6px; margin-top: 3px; border: 1px solid #ccc; border-radius: 5px; }
+        #prenota-box button { width: 100%; background: #ff5a5f; color: white; padding: 10px; border: none; border-radius: 8px; margin-top: 12px; font-size: 16px; cursor: pointer; }
+        #prenota-box button:hover { background: #e14b4f; }
+
+        /* POPUP */
+        .popup { display: none; position: fixed; z-index: 1000; padding-top: 120px; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); }
+        .popup-content { background-color: white; margin: auto; padding: 20px; border-radius: 12px; width: 320px; box-shadow: 0 4px 20px rgba(0,0,0,0.3); text-align: center; }
+        .popup-content input { width: 90%; padding: 8px; margin: 8px 0; border: 1px solid #ccc; border-radius: 6px; }
+        .popup-content button { background: #ff5a5f; color: white; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; }
+        .popup-content button:hover { background: #e14b4f; }
+        .close { color: #aaa; float: right; font-size: 24px; font-weight: bold; cursor: pointer; }
+        .close:hover { color: black; }
+
+        /* CONTATTI */
+        #contatti a { color: #ff5a5f; text-decoration: none; }
+        #contatti a:hover { text-decoration: underline; }
+        #form-contatti { display: flex; flex-direction: column; gap: 10px; margin-top: 15px; }
+        #form-contatti input, #form-contatti textarea, #form-contatti button { padding: 8px; border-radius: 5px; border: 1px solid #ccc; font-size: 14px; }
+        #form-contatti button { background: #ff5a5f; color: white; border: none; cursor: pointer; }
+        #form-contatti button:hover { background: #e14b4f; }
+    </style>
+</head>
+<body>
+
+<header id="hero">
+    <div class="hero-content">
+        <h1>{{ dati.titolo }}</h1>
+        <p>{{ dati.sottotitolo }}</p>
+        <a href="#descrizione" class="cta-btn">Scopri di più</a>
+    </div>
+</header>
+
+<section id="descrizione">
+    <h2>Descrizione</h2>
+    <p>{{ dati.descrizione }}</p>
+</section>
+
+<section id="servizi">
+    <h2>Servizi</h2>
+    <div class="servizi">
+        {% for servizio in dati.servizi %}
+        <div class="servizio">{{ servizio }}</div>
+        {% endfor %}
+    </div>
+</section>
+
+<section id="mappa">
+    <h2>Posizione</h2>
+    <div class="mappa">
+        <iframe src="https://www.google.com/maps?q=via+guido+ascoli+fonte+laurentina+roma&output=embed"></iframe>
+    </div>
+</section>
+
+<section id="galleria">
+    <h2>Galleria</h2>
+    <div class="galleria">
+        {% for img in dati.immagini %} 
+        <img src="{{ url_for('static', filename='images/' + img) }}" alt="Foto">
+        {% endfor %}
+    </div>
+</section>
+
+<section id="recensioni">
+    <h2>Recensioni</h2>
+    {% for recensione in dati.recensioni %}
+    <div class="recensioni">
+        <strong>{{ recensione.nome }}</strong> ⭐⭐⭐⭐⭐
+        <p>{{ recensione.testo }}</p>
+    </div>
+    {% endfor %}
+</section>
+
+<!-- BOX PRENOTA ORA -->
+<div id="prenota-box">
+    <div class="prenota-contenuto">
+        <h3>€{{ dati.prezzo }} <span>/ notte</span></h3>
+        <p>Ospiti: fino a 2 adulti + neonato</p>
+
+        <label>Check-in:</label>
+        <input type="date" id="checkin">
+
+        <label>Check-out:</label>
+        <input type="date" id="checkout">
+
+        <label>Adulti:</label>
+        <input type="number" id="adulti" min="1" value="2">
+
+        <label>Bambini (2-12 anni):</label>
+        <input type="number" id="bambini" min="0" value="0">
+
+        <label>Neonati (0-2 anni):</label>
+        <input type="number" id="neonati" min="0" value="0">
+
+        <button onclick="apriPopup()">Prenota ora</button>
+    </div>
+</div>
+
+<!-- POPUP PRENOTAZIONE -->
+<div id="popup" class="popup">
+    <div class="popup-content">
+        <span class="close" onclick="chiudiPopup()">&times;</span>
+        <h2>Conferma prenotazione</h2>
+        <p><strong>Prezzo:</strong> €{{ dati.prezzo }} / notte</p>
+        <p id="date-info"></p>
+        <p id="totale-prezzo" style="font-weight:bold; color:#ff5a5f;"></p>
+        <input type="text" placeholder="Il tuo nome">
+        <input type="email" placeholder="La tua email">
+        <button onclick="inviaPrenotazione()">Invia richiesta</button>
+        <!-- PULSANTE PAYPAL -->
+<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
+    <input type="hidden" name="cmd" value="_xclick">
+    <input type="hidden" name="business" value="pvalerio910@gmail.com">
+    <input type="hidden" name="item_name" value="Prenotazione notte">
+    <input type="hidden" name="amount" value="{{ dati.prezzo }}">
+    <input type="hidden" name="currency_code" value="EUR">
+    <button type="submit" style="margin-top:10px; background:#ffc439; color:#111; padding:10px 20px; border:none; border-radius:8px; cursor:pointer;">
+        Paga con PayPal
+    </button>
+</form>
+    </div>
+</div>
+
+<!-- SEZIONE CONTATTI -->
+<section id="contatti">
+    <h2>Contatti</h2>
+    <p>📍 Indirizzo: Via Guido Ascoli, Fonte Laurentina, Roma</p>
+    <p>📞 Telefono 1: <a href="tel:+393714737368">+39 371 4737368</a></p>
+    <p>📞 Telefono 2: <a href="tel:+393294915103">+39 329 4915103</a></p>
+    <p>✉ Email: <a href="mailto:katia.popova13@gmail.com">katia.popova13@gmail.com</a></p>
+
+    <h3>Modulo di contatto</h3>
+    <form id="form-contatti" onsubmit="inviaContatto(event)">
+        <input type="text" name="nome" placeholder="Il tuo nome" required>
+        <input type="email" name="email" placeholder="La tua email" required>
+        <textarea name="messaggio" placeholder="Il tuo messaggio" rows="4" required></textarea>
+        <button type="submit">Invia messaggio</button>
+    </form>
+</section>
+<script>
+    // HERO SLIDER
+    const hero = document.getElementById("hero");
+    const images = [
+        "{{ url_for('static', filename='images/' + dati.hero_image) }}",
+        {% for img in dati.immagini %} 
+            "{{ url_for('static', filename='images/' + img) }}" {% if not loop.last %},{% endif %}
+        {% endfor %}
+    ];
+    let current = 0;
+    function changeHero() {
+        hero.style.backgroundImage = `url('${images[current]}')`;
+        current = (current + 1) % images.length;
+    }
+    setInterval(changeHero, 4000);
+    changeHero();
+
+    // PRENOTAZIONE
+    function apriPopup() {
+        let checkin = document.getElementById("checkin").value;
+        let checkout = document.getElementById("checkout").value;
+        let adulti = parseInt(document.getElementById("adulti").value) || 0;
+        let bambini = parseInt(document.getElementById("bambini").value) || 0;
+        let neonati = parseInt(document.getElementById("neonati").value) || 0;
+
+        if (!checkin || !checkout) {
+            alert("Seleziona le date prima di prenotare!");
+            return;
+        }
+
+        let inDate = new Date(checkin);
+        let outDate = new Date(checkout);
+        let diffTime = outDate - inDate;
+        let notti = diffTime / (1000 * 60 * 60 * 24);
+
+        if (notti <= 0) {
+            alert("La data di check-out deve essere successiva al check-in!");
+            return;
+        }
+
+        let prezzoNotte = {{ dati.prezzo }};
+        let totale = prezzoNotte * notti;
+
+        document.getElementById("date-info").innerText =
+            `Dal ${checkin} al ${checkout} (${notti} notti, ${adulti} adulti, ${bambini} bambini, ${neonati} neonati)`;
+        document.getElementById("totale-prezzo").innerText = `Totale: €${totale}`;
+
+        document.getElementById("popup").style.display = "block";
+    }
+
+    function chiudiPopup() {
+        document.getElementById("popup").style.display = "none";
+    }
+
+    function inviaPrenotazione() {
+        alert("Richiesta di prenotazione inviata! Ti contatteremo al più presto.");
+        chiudiPopup();
+    }
+
+    // MODULO CONTATTI
+    function inviaContatto(event) {
+        event.preventDefault();
+        const form = document.getElementById("form-contatti");
+        const nome = form.nome.value;
+        const email = form.email.value;
+        const messaggio = form.messaggio.value;
+
+        if (!nome || !email || !messaggio) {
+            alert("Compila tutti i campi del modulo.");
+            return;
+        }
+
+        alert(`Messaggio inviato! Grazie, ${nome}.`);
+        form.reset();
+    }
+</script>
+
+</body>
+</html>
